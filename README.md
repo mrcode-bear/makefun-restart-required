@@ -6,11 +6,15 @@
 
 A program that writes one brutally honest 'Restart Required to Install Updates' popup line (171 characters) to /output/entry.txt.
 
+Everyone knows this dialog. It never arrives when you are idle; it waits until forty tabs are open and one document finally says the thing you meant. This entry simply rewrites the popup so it admits what it is about to do, countdown and all, instead of hiding behind a polite "Restart now / Later" choice that was never really a choice. The program itself is deliberately tiny: it validates the line against the 199-character, single-line gate before writing it, so the file on disk is always a legal entry, byte for byte, with no trailing newline sneaking in.
+
 ## Run it
 
 ```sh
 node main.ts
 ```
+
+That creates `/output/entry.txt` containing the one line. `./test.sh` runs the same program and then checks the output against the gate rules.
 
 ---
 
