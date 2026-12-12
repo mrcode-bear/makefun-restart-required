@@ -48,11 +48,14 @@ function validateEntry(line: string): void {
   }
 }
 
-/** Validate, then write the line to the output file untouched. */
+/** Validate, then write the line to the output file untouched.
+ *  Reports the character count so a human running it by hand can
+ *  see at a glance how much headroom the gate limit leaves. */
 function main(): void {
   validateEntry(ENTRY_LINE);
   mkdirSync(OUTPUT_DIR, { recursive: true });
   writeFileSync(OUTPUT_FILE, ENTRY_LINE, "utf8");
+  console.log(`wrote ${[...ENTRY_LINE].length}/${MAX_CHARS} characters to ${OUTPUT_FILE}`);
 }
 
 main();
