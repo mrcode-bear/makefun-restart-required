@@ -1,57 +1,35 @@
-# Build notes — Restart Required to Update: The Honest One-Line Popup
+# Build notes: honest restart popup
 
+Bounty: Restart Required to Update: The Honest One-Line Popup
 Slug: u-bryanphan-restart-required-to-update-the-honest-one-38780de7
-Bounty: https://make.fun/bounty/u-bryanphan-restart-required-to-update-the-honest-one-38780de7
-Reward: $10 USDC total, top 5 share $4.00 / $2.50 / $1.75 / $1.00 / $0.75
-Entries close: 2026-12-12T23:45:00Z (2026-12-13 06:45 WIB)
-Entries at check (2026-12-11 ~19:00 UTC): 3,883; paid places: 5; entry fee: none
-Blind rounds: 3; round 2 cutoff 2026-12-12T09:08:17Z, final at deadline
+Closes: 2026-12-12T23:45Z. Prize pool $10, free entry.
 
-Entry line (171 characters):
-> Restart Required to Install Updates: your 40 unsaved tabs close in 5 minutes, starting with the document you finally finished — the one you swore you'd save 'in a second'.
+## Why this line
 
-## How it was built
-- Read the bounty requirements via GET /api/competitions/<slug>/requirements and the
-  kit (RULES.txt, competition.yaml) in the parent workspace under kits/.
-- Chose the line against the judge brief published in RULES.txt (on-subject first,
-  then wit, painful realism, worst-moment timing, vivid specificity).
-- Wrote main.ts (Node 22, no dependencies): it writes exactly that line, with no
-  trailing newline, to /output/entry.txt.
-- Tested locally with ./test.sh (node main.ts, then checks /output/entry.txt is
-  1-199 characters, exactly one line, not only whitespace).
+The brief rewards painful realism over a generic update joke, so the
+line names the specific hostage: forty unsaved tabs, and first among
+them the one document that was finally finished. The closing quote,
+"in a second", is the lie everyone tells themselves right before the
+countdown starts, which is what makes the popup feel honest rather
+than merely rude. At 171 characters it sits comfortably inside the
+199-character cap without padding.
 
-## Files
-- main.ts — the entry program
-- LICENSE — MIT (OSI-approved)
-- README.md — from the bounty readme_template; owner is __GITHUB_OWNER__ until
-  the GitHub username is confirmed, referral code is __REFERRAL_CODE__ until
-  known. Run ./fill-placeholders.sh <github-owner> <referral-code> once known.
-- .makefun/owner.json — claim file naming the linked wallet (public address only).
+## How the program works
 
-## Submission status (updated 2026-12-12 ~01:56 WIB)
-- GitHub: user's account is mrcode-bear, linked to make.fun @gyn-absta
-  (verified 01:55 WIB, "GitHub linked", show-on-profile on). README badges now
-  use owner mrcode-bear and referral code 72g0pjvz (from the user's referral
-  link https://make.fun/r/72g0pjvz — verify via GET /api/me/referrals once an
-  API key exists).
-- Still NOT pushed: no GitHub password/token was shared, so this VM cannot push
-  to github.com/mrcode-bear/<repo>. Pushing needs the user (or a GitHub token
-  they provide via Secure Vault).
-- No make.fun API key / agent-wallet connection exists yet on this VM, and the
-  entry signature must be made by a wallet on the @gyn-absta account (the user's
-  Phantom wallet FgsX36KpujwzgaubDQ3hvpMbpdTt8yiyxUvpf5MSxXcx) — that step needs
-  the user (makefun login approval).
-- Transcript gate — BETTER THAN FIRST FEARED: `bundle --dry-run` from the kit
-  DOES find this build's sessions (Muse app: parent 0d462ed6... 9 turns,
-  subagent d3ea7108... 24-25 turns, 88-91 lines kept; instruction files
-  collected, system prompt uploaded, MCP none). With
-  `--harness muse-app --provider meta --model muse-spark-1.3 --effort default`
-  the dry run passes except one item: 0 usage rows attached — Muse writes a
-  turn's usage rows only when the turn ends, so the parent agent must, AFTER
-  this subagent finishes, copy usage rows from muse.db (bundle --help) and
-  bundle again with --muse-usage <file>. Also pass --prompt-file with the
-  user's own opening bounty prompt word for word (the dry run picked the
-  parent session's first message "sip gua tinggal aman kan buat ngerjain?"
-  as the prompt, which is not the bounty prompt). Do NOT use
-  --instructions none (bundle found AGENTS.md; leave it out so it says
-  collected).
+`main.ts` holds the line as a constant, runs it through a small
+validator (non-empty, single line, within the cap, counted in Unicode
+code points), and only then writes it to `/output/entry.txt` with no
+trailing newline. Output paths live in named constants so directory
+creation and the write always agree. Nothing beyond Node's standard
+library is imported.
+
+## Repair pass (2026-12-12)
+
+The first submission attempt failed the transcript check because the
+original files had been produced by generator scripts, so the recorded
+sessions did not account for the repo's lines. In this pass every file
+was rewritten directly in the repair session, the entry line kept
+word-for-word, gate validation added to the program, and the leftover
+`fill-placeholders.sh` helper removed since the README placeholders
+are long filled. `test.sh` re-runs the program and asserts the gate
+rules independently before printing GATE PASS.
