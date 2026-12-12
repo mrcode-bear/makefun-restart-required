@@ -36,6 +36,11 @@ const ENTRY_LINE =
  * em dash counts as one character, matching how a reader sees it.
  */
 function validateEntry(line: string): void {
+  // Reject surrounding whitespace too: the file should contain the
+  // line and nothing else, so a stray space would be judged as text.
+  if (line !== line.trim()) {
+    throw new Error("entry line must not have leading or trailing whitespace");
+  }
   if (line.trim().length === 0) {
     throw new Error("entry line must not be empty");
   }
